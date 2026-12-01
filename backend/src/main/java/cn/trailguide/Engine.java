@@ -20,9 +20,19 @@ public class Engine {
  return new Result("supported","基础科普参考；温度区间为本站内容覆盖范围，不是装备性能保证。",c.version(),t,List.copyOf(items.values()));
  }
  static int rank(String p){return List.of("基础建议","条件携带","可选").indexOf(p);}
+ static boolean blank(String value){return value==null||value.isBlank();}
+ static boolean https(String value){try{var uri=java.net.URI.create(value);return "https".equals(uri.getScheme())&&uri.getHost()!=null;}catch(Exception e){return false;}}
  public static void validate(Catalog c){
  if(c==null||c.version()==null||c.version().isBlank()||!Double.isFinite(c.minTemp())||!Double.isFinite(c.maxTemp())||c.minTemp()>c.maxTemp()||!Double.isFinite(c.coolBelow())||c.coolBelow()<c.minTemp()||c.coolBelow()>c.maxTemp()||c.articles()==null||c.rules()==null||c.articles().size()>200||c.rules().size()>1000)throw new IllegalArgumentException("内容结构或覆盖范围无效");
  var ids=new HashMap<String,Article>();for(var a:c.articles()){if(a.id()==null||!a.id().matches("[a-z0-9-]{1,60}")||ids.put(a.id(),a)!=null||a.name()==null||a.name().isBlank()||a.source()==null||!a.source().startsWith("https://")||a.intro()==null||a.usage()==null||a.types()==null||a.selection()==null||a.pairing()==null||a.mistakes()==null||a.updated()==null)throw new IllegalArgumentException("百科内容、来源或标识无效");}
+ for(var a:c.articles()) {
+  if(a.subtypes().size()>20||a.components().size()>30||a.compareWith().size()>10)throw new IllegalArgumentException("细类或关联内容过多");
+  var subtypeIds=new HashSet<String>();
+  for(var t:a.subtypes())if(t==null||t.id()==null||!t.id().matches("[a-z0-9-]{1,60}")||!subtypeIds.add(t.id())||blank(t.name())||t.aliases()==null||t.aliases().size()>20||t.aliases().stream().anyMatch(Engine::blank)||blank(t.suitable())||blank(t.advantages())||blank(t.limitations())||blank(t.selection())||!https(t.source()))throw new IllegalArgumentException("装备细类、来源或标识无效："+a.id());
+  var refs=new HashSet<String>();
+  for(var ref:a.compareWith())if(ref==null||ref.equals(a.id())||!refs.add(ref)||!ids.containsKey(ref)||a.published()&&!ids.get(ref).published())throw new IllegalArgumentException("细类关联引用或发布状态无效："+a.id());
+  for(var component:a.components())if(component==null||blank(component.name())||blank(component.detail()))throw new IllegalArgumentException("互补物资说明无效："+a.id());
+ }
  var ruleIds=new HashSet<String>();for(var r:c.rules()){boolean field=OPTIONS.containsKey(r.field())?OPTIONS.get(r.field()).contains(r.value()):Set.of("always","cook","multi","cool").contains(r.field())&&Set.of("yes","no").contains(r.value());if(r.id()==null||!ruleIds.add(r.id())||!field||!ids.containsKey(r.gear())||r.reason()==null||r.reason().isBlank()||!Set.of("行进时穿","休息加穿","备用衣物","携带物资").contains(r.group())||rank(r.priority())<0||r.published()&&!ids.get(r.gear()).published())throw new IllegalArgumentException("规则条件、装备引用或发布状态无效");}
  }
 }

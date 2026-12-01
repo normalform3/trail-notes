@@ -1,0 +1,19 @@
+[Unit]
+Description=Trail Guide API
+After=network.target
+
+[Service]
+Type=simple
+User=trailguide
+Group=trailguide
+WorkingDirectory=/var/lib/trail-guide
+EnvironmentFile=/etc/trail-guide.env
+ExecStart=/usr/bin/java -jar /srv/hiker-equipment/backend/trail-guide-0.1.0.jar --spring.profiles.active=production
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

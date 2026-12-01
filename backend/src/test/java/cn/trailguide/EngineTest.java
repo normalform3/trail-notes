@@ -25,4 +25,13 @@ class EngineTest {
  assertThat(Engine.recommend(catalog,trip("camp",false,0,"heavy")).items()).isEmpty();
  }
  @Test void deterministic(){assertThat(Engine.recommend(catalog,trip("camp",false,10,"none"))).isEqualTo(Engine.recommend(catalog,trip("camp",false,10,"none")));}
+ @Test void faceGearOnlyAddedForStrongSunWithUniqueIds(){
+ var strong=Engine.recommend(catalog,trip("lodge",false,10,"none"));
+ assertThat(strong.items()).extracting(Model.Item::id).contains("sunglasses","face-covering").doesNotHaveDuplicates();
+ assertThat(strong.items().stream().filter(i->i.body().equals("face")).toList()).hasSize(2).allSatisfy(i->assertThat(i.groups()).containsExactly("行进时穿"));
+ assertThat(strong.items().stream().filter(i->i.id().equals("sunglasses")).findFirst().orElseThrow().priority()).isEqualTo("条件携带");
+ assertThat(strong.items().stream().filter(i->i.id().equals("face-covering")).findFirst().orElseThrow().priority()).isEqualTo("可选");
+ var normal=new Model.Trip(2,"lodge",10.0,22.0,"mountain","rock","light","none","normal","normal","normal",false);
+ assertThat(Engine.recommend(catalog,normal).items()).extracting(Model.Item::id).doesNotContain("sunglasses","face-covering");
+ }
 }

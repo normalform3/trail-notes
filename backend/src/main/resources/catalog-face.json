@@ -1,0 +1,60 @@
+{
+  "version": "face-gear-v1",
+  "minTemp": 0,
+  "maxTemp": 30,
+  "coolBelow": 15,
+  "articles": [
+    {
+      "id": "sunglasses",
+      "name": "太阳镜",
+      "body": "face",
+      "system": "防晒与配件",
+      "intro": "在明显日晒和开阔路段，为眼部增加遮光与紫外线防护；选择时先核对镜片说明，再考虑颜色与外形。",
+      "usage": "适用于明显日晒、开阔路段等场景。根据光线变化摘戴，进入林荫或光线较暗处时留意视野。\n\n清单仅按你填写的日晒条件提示，不代表一般日晒无需防护。",
+      "types": "常见有普通运动太阳镜、可配度数的太阳镜及适配近视眼镜的夹片或套镜。\n\n偏光属于另一项功能，不能据此推断紫外线防护能力。",
+      "selection": "查看产品明确的紫外线防护标识与适用说明，不以镜片深浅代替核对。试戴时检查鼻梁、镜腿是否稳定舒适，并确认视野。",
+      "pairing": "和帽子、近视眼镜一起试戴，确认镜腿与帽檐不会互相挤压。按需要准备镜盒，摘下后收好，保持镜片清洁。",
+      "mistakes": "深色或偏光不等于具备合适的紫外线防护。普通徒步太阳镜也不能代替冰雪或技术活动所需的专用装备。",
+      "source": "https://www.rei.com/learn/expert-advice/how-to-choose-hiking-clothes.html",
+      "updated": "2026-11-27",
+      "published": true
+    },
+    {
+      "id": "face-covering",
+      "name": "面巾 / 脖套",
+      "body": "face",
+      "system": "防晒与配件",
+      "intro": "可按需要覆盖颈部或部分面部的可选配件，选用时兼顾覆盖范围、透气与实际体感。",
+      "usage": "明显日晒时可按需要增加颈部覆盖。拉起遮挡面部时应保持视野和呼吸舒适；感觉闷热、不适或眼镜起雾时及时调整。",
+      "types": "有薄款面巾、管状脖套及保暖款等。普通步道先按天气、透气与覆盖需求选择，不必因为清单出现就购买厚款。",
+      "selection": "如用于防晒，核对面料的防晒标识和洗护说明；不能仅凭面料颜色、厚度或“户外”名称判断防护能力。",
+      "pairing": "可与帽子、太阳镜配合使用，但应检查重叠处是否闷热、摩擦或影响视野，按体感调整。",
+      "mistakes": "面巾不代表整张脸都获得防晒覆盖，不能代替其他必要措施。普通面巾也不作为呼吸防护用品使用。",
+      "source": "https://www.rei.com/learn/expert-advice/sun-protection.html",
+      "updated": "2026-11-27",
+      "published": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "face-sun-glasses",
+      "field": "sun",
+      "value": "strong",
+      "gear": "sunglasses",
+      "group": "行进时穿",
+      "priority": "条件携带",
+      "reason": "明显日晒或开阔路段，考虑太阳镜；核对紫外线防护说明，并随光线调整佩戴。",
+      "published": true
+    },
+    {
+      "id": "face-sun-covering",
+      "field": "sun",
+      "value": "strong",
+      "gear": "face-covering",
+      "group": "行进时穿",
+      "priority": "可选",
+      "reason": "按需要用面巾增加面颈覆盖，兼顾透气与视野；不代表必须遮住面部或具有固定防护性能。",
+      "published": true
+    }
+  ]
+}
